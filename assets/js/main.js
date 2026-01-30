@@ -156,8 +156,24 @@ $(function () {
 
   //===== close navbar-collapse when a  clicked
 
-  $(".navbar-nav a").on("click", function () {
+  $(".navbar-nav a").on("click", function (e) {
+    if ($(this).parent().hasClass("has-sub-menu") && $(window).width() < 992) {
+      return;
+    }
     $(".navbar-collapse").removeClass("show");
+  });
+
+  $(".navbar-nav .has-sub-menu > a").on("click", function (e) {
+    e.preventDefault();
+
+    if ($(window).width() < 992) {
+      $(this).siblings(".sub-menu").first().slideToggle(300);
+    }
+  });
+
+  $(".sub-nav-toggler").on("click", function (e) {
+    e.preventDefault();
+    $(this).siblings(".sub-menu").first().slideToggle(300);
   });
 
   $(".navbar-toggler").on("click", function () {
